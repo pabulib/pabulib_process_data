@@ -8,6 +8,12 @@
 *.pb
 *.ods
 
+# City exports and official reference snapshots for the 2027 edition
+/Bielsko_Biala/2027/raw/
+/Gdansk/2027/raw/
+/Ruda_Slaska/2027/raw/
+/Tychy/2027/raw/
+
 # but keep directories
 
 !/a_city_template/2025/*.xlsx

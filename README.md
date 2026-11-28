@@ -49,6 +49,31 @@ pip install --upgrade pabulib-checker
     start_process.py
 ```
 
+### Gdańsk, Tychy, Bielsko-Biała and Ruda Śląska 2027
+
+Use `year = 2027` for these editions, which were voted on in 2026. The regular
+`src/start_process.py` entry point uses the edition-specific importers and
+writes the `.pb` files to `src/output`. You can also invoke the importer from
+the repository root without editing the entry point.
+
+```bash
+PYTHONPATH=src python -c 'from process_data.run_it import run_it; run_it(2027, "Gdańsk")'
+```
+
+Keep the municipal exports and the saved 2027 results pages in the following
+local directories. Git ignores these inputs.
+
+| Directory | Input files |
+| --- | --- |
+| `src/data/Gdansk/2027/raw` | `Gdansk-2027-glosy.xlsx`, `gdansk-reference.pdf` (presentation attached to the [official results](https://media.gdansk.pl/komunikaty/877356/wyniki-glosowania-w-ramach-budzetu-obywatelskiego-2027)), and `gdansk-budgets.html` ([district budgets](https://www.gdansk.pl/budzet-obywatelski/Kwoty-BO-2027-r,a,305711)) |
+| `src/data/Tychy/2027/raw` | `glosowanie_na_bo_2027_wszystkie_glosy.csv.zip`, `tychy-results.html` ([voting report](https://razemtychy.pl/budzet-obywatelski/aktualnosci-budzet-obywatelski/5727-raport-z-glosowania-na-projekty-bo-2027)), `tychy-winners.html` ([funding decisions](https://razemtychy.pl/budzet-obywatelski/aktualnosci-budzet-obywatelski/5728-projekty-wybrane-do-realizacji-w-2027-roku)), and `tychy-budgets.html` ([regional budgets](https://razemtychy.pl/budzet-obywatelski/punkty-konsultacyjne-wraz-z-ich-zasiegiem)) |
+| `src/data/Bielsko_Biala/2027/raw` | `raport_2026_11_16.xlsx`, `glosy_2026_11_16.xlsx`, and `bielsko.html` ([official results](https://obywatelskibb.pl/wyniki)) |
+| `src/data/Ruda_Slaska/2027/raw` | `UJ_wyniki sumaryczne_2027.xlsx`, `UJ_głosy_2026.xlsx`, and `ruda.html` ([official results](https://rudaslaska.budzetobywatelski.pl/wyniki)) |
+
+The importers take official project totals and outcomes from the results
+sources and verify them against the anonymized ballot exports before writing
+the final files.
+
 ### Dual-source data policy
 
 Some cities send two separate sources at once:

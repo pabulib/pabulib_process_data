@@ -106,7 +106,6 @@ all_data = {
                 "Three ballots contain a repeated project selection. The "
                 "repetitions are present in the city data and were retained.",
             ],
-            "acknowledgments": "File assembled by A. Stankovics",
         },
     },
 }

@@ -1,4 +1,7 @@
+from pathlib import Path
+
 import helpers.utilities as utils
+from helpers.settings import output_path, path_to_excel_files
 from process_data.create_meta_section import CreateMetaSections
 from process_data.create_projects_section import CreateProjectsSections
 from process_data.create_votes_section import CreateVotesSections
@@ -11,6 +14,13 @@ unusual_units = ["mechanical_turk", "stanford"]
 def run_it(year, unit):
 
     unit_package = utils.remove_accents_from_str(unit)
+    if year == 2027:
+        from process_data.cities.edition_2027 import DATA_DIRECTORIES, process_city
+
+        city = unit_package.lower().replace("-", "_").replace(" ", "_")
+        if city in DATA_DIRECTORIES:
+            process_city(city, Path(path_to_excel_files), Path(output_path))
+            return
     packages = f"process_data.cities.{unit_package.lower()}"
 
     all_data = getattr(
