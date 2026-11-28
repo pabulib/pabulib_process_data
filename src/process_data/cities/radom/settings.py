@@ -87,6 +87,7 @@ all_data = {
             "edition": "13",
             "language": "pl",
             "currency": "PLN",
+            "experimental": 1,
             "district": {
                 "comment": [
                     "The city does not store ballot-level data. VOTES contain one synthetic row for each project-point entry, so voter_id identifies an entry, not a person or ballot."
